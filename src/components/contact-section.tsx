@@ -16,10 +16,10 @@ export function ContactSection({ contact, profile }: ContactSectionProps) {
     >
       <SectionHeading title="Contact" />
 
-      <h3 className="text-2xl font-bold tracking-tight text-slate-200">
+      <h3 className="text-xl font-semibold tracking-tight text-slate-200">
         {contact.heading}
       </h3>
-      <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-400">
+      <p className="mt-3 max-w-lg text-base leading-[26px] text-slate-400">
         {contact.description}
       </p>
 
@@ -29,11 +29,11 @@ export function ContactSection({ contact, profile }: ContactSectionProps) {
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Connect on LinkedIn (opens in a new tab)"
-          className="group inline-flex items-center text-slate-200 transition-colors hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+          className="group inline-flex items-center text-slate-200 transition-colors duration-150 hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm motion-reduce:transition-none"
         >
           <span>LinkedIn</span>
           <ArrowUpRight
-            className="ml-1 h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+            className="ml-1 h-4 w-4 shrink-0 transition-transform duration-150 group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
             aria-hidden="true"
           />
         </a>
@@ -41,7 +41,7 @@ export function ContactSection({ contact, profile }: ContactSectionProps) {
         {profile.email ? (
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-1.5 text-slate-200 transition-colors hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+            className="inline-flex items-center gap-1.5 text-slate-200 transition-colors duration-150 hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm motion-reduce:transition-none"
           >
             <Mail className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
             <span>{profile.email}</span>
@@ -54,11 +54,11 @@ export function ContactSection({ contact, profile }: ContactSectionProps) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="View public résumé PDF (opens in a new tab)"
-            className="group inline-flex items-center text-slate-200 transition-colors hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+            className="group inline-flex items-center text-slate-200 transition-colors duration-150 hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm motion-reduce:transition-none"
           >
             <span>View Full Résumé</span>
             <ArrowUpRight
-              className="ml-1 h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              className="ml-1 h-4 w-4 shrink-0 transition-transform duration-150 group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
               aria-hidden="true"
             />
           </a>

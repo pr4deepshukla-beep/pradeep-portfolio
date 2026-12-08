@@ -10,7 +10,7 @@ interface SidebarProps {
 
 export function Sidebar({ profile, navigation }: SidebarProps) {
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-20 xl:py-24 [@media(max-height:700px)]:lg:py-12">
+    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24 [@media(max-height:740px)]:lg:py-14">
       <div>
         <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
           <Link
@@ -23,7 +23,7 @@ export function Sidebar({ profile, navigation }: SidebarProps) {
         <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">
           {profile.title}
         </h2>
-        <p className="mt-4 max-w-sm text-base leading-normal text-slate-400">
+        <p className="mt-4 max-w-xs text-base leading-normal text-slate-400">
           {profile.tagline}
         </p>
 
@@ -36,7 +36,7 @@ export function Sidebar({ profile, navigation }: SidebarProps) {
       >
         <li className="shrink-0 text-xs">
           <a
-            className="block text-slate-400 transition-colors hover:text-slate-200 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+            className="block rounded-sm text-slate-400 transition-colors duration-150 hover:text-slate-200 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 motion-reduce:transition-none"
             href={profile.linkedinUrl}
             target="_blank"
             rel="noreferrer noopener"
@@ -58,7 +58,7 @@ export function Sidebar({ profile, navigation }: SidebarProps) {
         {profile.email ? (
           <li className="shrink-0 text-xs">
             <a
-              className="block text-slate-400 transition-colors hover:text-slate-200 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+              className="block rounded-sm text-slate-400 transition-colors duration-150 hover:text-slate-200 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 motion-reduce:transition-none"
               href={`mailto:${profile.email}`}
               aria-label={`Email ${profile.name}`}
               title={`Email ${profile.name}`}
@@ -71,7 +71,7 @@ export function Sidebar({ profile, navigation }: SidebarProps) {
         {profile.resumeUrl ? (
           <li className="shrink-0 text-xs">
             <a
-              className="block text-slate-400 transition-colors hover:text-slate-200 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+              className="block rounded-sm text-slate-400 transition-colors duration-150 hover:text-slate-200 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 motion-reduce:transition-none"
               href={profile.resumeUrl}
               target="_blank"
               rel="noreferrer noopener"

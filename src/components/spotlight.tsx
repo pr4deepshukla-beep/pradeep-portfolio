@@ -17,8 +17,8 @@ export function Spotlight() {
     );
 
     let rafId: number | null = null;
-    let latestX = Math.round(window.innerWidth * 0.45);
-    let latestY = Math.round(window.innerHeight * 0.35);
+    let latestX = 0;
+    let latestY = 0;
 
     const applyPosition = () => {
       rafId = null;
@@ -27,7 +27,7 @@ export function Spotlight() {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType && event.pointerType !== "mouse") return;
+      if (event.pointerType === "touch") return;
       latestX = event.clientX;
       latestY = event.clientY;
       if (rafId === null) {
@@ -47,8 +47,8 @@ export function Spotlight() {
           passive: true,
         });
       } else {
-        el.style.setProperty("--mouse-x", "50%");
-        el.style.setProperty("--mouse-y", "25%");
+        el.style.setProperty("--mouse-x", "0px");
+        el.style.setProperty("--mouse-y", "0px");
       }
     };
 
@@ -70,10 +70,10 @@ export function Spotlight() {
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 transition duration-300 motion-reduce:transition-none"
+      className="pointer-events-none fixed inset-0 z-30"
       style={{
         background:
-          "radial-gradient(600px circle at var(--mouse-x, 45%) var(--mouse-y, 30%), rgba(29, 78, 216, 0.15), transparent 80%)",
+          "radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(29, 78, 216, 0.15), transparent 80%)",
       }}
     />
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/types/portfolio";
 
 interface SectionNavigationProps {
@@ -9,19 +9,38 @@ interface SectionNavigationProps {
 
 export function SectionNavigation({ items }: SectionNavigationProps) {
   const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "about");
-  const isClickLockedRef = useRef(false);
+  const activeIdRef = useRef<string>(items[0]?.id ?? "about");
+  const targetNavIdRef = useRef<string | null>(null);
   const unlockTimerRef = useRef<number | null>(null);
 
-  const lockObserverBriefly = (durationMs: number) => {
-    isClickLockedRef.current = true;
+  const clearTargetLock = useCallback(() => {
+    targetNavIdRef.current = null;
     if (unlockTimerRef.current !== null) {
       window.clearTimeout(unlockTimerRef.current);
-    }
-    unlockTimerRef.current = window.setTimeout(() => {
-      isClickLockedRef.current = false;
       unlockTimerRef.current = null;
-    }, durationMs);
-  };
+    }
+  }, []);
+
+  const commitActiveId = useCallback((nextId: string) => {
+    if (activeIdRef.current === nextId) return;
+    activeIdRef.current = nextId;
+    setActiveId(nextId);
+  }, []);
+
+  const lockToTarget = useCallback(
+    (id: string, maxDurationMs = 1200) => {
+      targetNavIdRef.current = id;
+      commitActiveId(id);
+      if (unlockTimerRef.current !== null) {
+        window.clearTimeout(unlockTimerRef.current);
+      }
+      unlockTimerRef.current = window.setTimeout(() => {
+        targetNavIdRef.current = null;
+        unlockTimerRef.current = null;
+      }, maxDurationMs);
+    },
+    [commitActiveId]
+  );
 
   useEffect(() => {
     const sectionIds = items.map((item) => item.id);
@@ -31,73 +50,82 @@ export function SectionNavigation({ items }: SectionNavigationProps) {
 
     if (sections.length === 0) return;
 
-    const syncHash = () => {
-      const hashId = window.location.hash.replace(/^#/, "");
-      if (hashId && sectionIds.includes(hashId)) {
-        lockObserverBriefly(550);
-        setActiveId(hashId);
-      }
-    };
+    let scrollRafId: number | null = null;
 
-    const rafHash = window.requestAnimationFrame(syncHash);
-
-    const ratios = new Map<string, number>();
-
-    const pickActiveSection = () => {
-      if (isClickLockedRef.current) return;
-
-      const atTop = window.scrollY <= 32;
-      if (atTop) {
-        setActiveId(sectionIds[0]);
-        return;
-      }
-
+    const computeActiveSection = () => {
+      const targetId = targetNavIdRef.current;
       const nearBottom =
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 48;
+        document.documentElement.scrollHeight - 40;
+
+      if (targetId) {
+        const targetEl = document.getElementById(targetId);
+        const isLast = targetId === sectionIds[sectionIds.length - 1];
+        const arrived =
+          (targetEl &&
+            targetEl.getBoundingClientRect().top <= 140 &&
+            targetEl.getBoundingClientRect().bottom > 80) ||
+          (isLast && nearBottom);
+
+        if (!arrived) {
+          return;
+        }
+        clearTargetLock();
+      }
+
+      if (window.scrollY <= 24) {
+        commitActiveId(sectionIds[0]);
+        return;
+      }
+
       if (nearBottom) {
-        setActiveId(sectionIds[sectionIds.length - 1]);
+        commitActiveId(sectionIds[sectionIds.length - 1]);
         return;
       }
 
-      let bestId: string | null = null;
-      let bestRatio = 0;
+      const activationLine = Math.min(window.innerHeight * 0.35, 280);
+      let currentId = sectionIds[0];
 
-      for (const id of sectionIds) {
-        const ratio = ratios.get(id) ?? 0;
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          bestId = id;
-        }
-      }
-
-      if (bestId) {
-        setActiveId(bestId);
-        return;
-      }
-
-      const thresholdY = window.innerHeight * 0.38;
-      let fallbackId = sectionIds[0];
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= thresholdY) {
-          fallbackId = section.id;
+        if (section.getBoundingClientRect().top <= activationLine) {
+          currentId = section.id;
         }
       }
-      setActiveId(fallbackId);
+
+      commitActiveId(currentId);
     };
 
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          ratios.set(entry.target.id, entry.intersectionRatio);
-        }
-        pickActiveSection();
-      },
-      {
-        rootMargin: "-18% 0px -45% 0px",
-        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+    const scheduleEvaluation = () => {
+      if (scrollRafId === null) {
+        scrollRafId = window.requestAnimationFrame(() => {
+          scrollRafId = null;
+          computeActiveSection();
+        });
       }
-    );
+    };
+
+    const syncFromHash = () => {
+      const hashId = window.location.hash.replace(/^#/, "");
+      if (hashId && sectionIds.includes(hashId)) {
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (reducedMotion) {
+          commitActiveId(hashId);
+        } else {
+          lockToTarget(hashId, 1100);
+        }
+      } else {
+        scheduleEvaluation();
+      }
+    };
+
+    const initialRaf = window.requestAnimationFrame(syncFromHash);
+
+    const sectionObserver = new IntersectionObserver(scheduleEvaluation, {
+      rootMargin: "-15% 0px -40% 0px",
+      threshold: [0, 0.2, 0.5],
+    });
 
     for (const section of sections) {
       sectionObserver.observe(section);
@@ -106,38 +134,57 @@ export function SectionNavigation({ items }: SectionNavigationProps) {
     const footerEl = document.getElementById("site-footer");
     let footerObserver: IntersectionObserver | null = null;
     if (footerEl) {
-      footerObserver = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            pickActiveSection();
-          }
-        },
-        { threshold: 0.1 }
-      );
+      footerObserver = new IntersectionObserver(scheduleEvaluation, {
+        threshold: [0, 0.1],
+      });
       footerObserver.observe(footerEl);
     }
 
-    window.addEventListener("hashchange", syncHash);
+    const handleManualInterrupt = () => {
+      if (targetNavIdRef.current) {
+        clearTargetLock();
+      }
+    };
+
+    window.addEventListener("scroll", scheduleEvaluation, { passive: true });
+    window.addEventListener("resize", scheduleEvaluation, { passive: true });
+    window.addEventListener("wheel", handleManualInterrupt, { passive: true });
+    window.addEventListener("touchstart", handleManualInterrupt, {
+      passive: true,
+    });
+    window.addEventListener("hashchange", syncFromHash);
 
     return () => {
-      window.cancelAnimationFrame(rafHash);
-      if (unlockTimerRef.current !== null) {
-        window.clearTimeout(unlockTimerRef.current);
+      window.cancelAnimationFrame(initialRaf);
+      if (scrollRafId !== null) {
+        window.cancelAnimationFrame(scrollRafId);
       }
+      clearTargetLock();
       sectionObserver.disconnect();
       footerObserver?.disconnect();
-      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("scroll", scheduleEvaluation);
+      window.removeEventListener("resize", scheduleEvaluation);
+      window.removeEventListener("wheel", handleManualInterrupt);
+      window.removeEventListener("touchstart", handleManualInterrupt);
+      window.removeEventListener("hashchange", syncFromHash);
     };
-  }, [items]);
+  }, [items, clearTargetLock, commitActiveId, lockToTarget]);
 
   const handleNavClick = (id: string) => {
-    lockObserverBriefly(700);
-    setActiveId(id);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) {
+      clearTargetLock();
+      commitActiveId(id);
+      return;
+    }
+    lockToTarget(id, 1200);
   };
 
   return (
     <nav className="hidden lg:block" aria-label="In-page jump links">
-      <ul className="mt-10 w-max xl:mt-14 [@media(max-height:700px)]:mt-6">
+      <ul className="mt-14 w-max [@media(max-height:740px)]:mt-8">
         {items.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -146,18 +193,18 @@ export function SectionNavigation({ items }: SectionNavigationProps) {
                 href={`#${item.id}`}
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className="group flex items-center py-2.5 [@media(max-height:700px)]:py-2 focus-visible:outline-none"
+                className="group flex items-center py-2.5 [@media(max-height:740px)]:py-2 focus-visible:outline-none"
               >
                 <span
                   aria-hidden="true"
-                  className={`mr-4 h-px transition-all duration-200 motion-reduce:transition-none ${
+                  className={`mr-4 h-px transition-all duration-150 ease-out motion-reduce:transition-none ${
                     isActive
                       ? "w-16 bg-slate-200"
                       : "w-8 bg-slate-600 group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200"
                   }`}
                 />
                 <span
-                  className={`text-xs font-bold uppercase tracking-widest transition-colors duration-200 motion-reduce:transition-none ${
+                  className={`text-xs font-bold uppercase tracking-widest transition-colors duration-150 motion-reduce:transition-none ${
                     isActive
                       ? "text-slate-200"
                       : "text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200"

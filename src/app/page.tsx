@@ -30,7 +30,7 @@ export default function Home() {
       ? {
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Pune",
+            addressLocality: portfolioData.profile.location.split(",")[0].trim(),
             addressCountry: "IN",
           },
         }
@@ -68,7 +68,7 @@ export default function Home() {
 
           <main
             id="content"
-            className="pt-20 lg:w-[52%] lg:py-20 xl:py-24"
+            className="pt-24 lg:w-[52%] lg:py-24 [@media(max-height:740px)]:lg:py-14"
           >
             {/* About Section */}
             <section

@@ -14,6 +14,15 @@
   --spotlight-glow: rgba(29, 78, 216, 0.15);
   --selection-bg: #5eead4;
   --selection-fg: #134e4a;
+  --mouse-x: 0px;
+  --mouse-y: 0px;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  :root {
+    --mouse-x: 45%;
+    --mouse-y: 30%;
+  }
 }
 
 @theme inline {
@@ -43,21 +52,22 @@ body {
   color: var(--selection-fg);
 }
 
-/* Dim sibling cards only on desktop devices with a precise hover pointer. */
+/* Dim sibling cards only when a card is actively hovered on a fine-pointer desktop device. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .card-list:hover .card-item {
+  .card-list:has(.card-item:hover) .card-item:not(:hover) {
     opacity: 0.55;
-  }
-
-  .card-list .card-item:hover {
-    opacity: 1;
   }
 }
 
-/* Smooth bar reveal animation for project metric visualizations */
+/* Smooth bar and indicator reveal animations for project metric visualizations */
 .metric-bar {
+  transform-box: fill-box;
   transform-origin: left center;
   transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.metric-dot {
+  transition: fill 280ms ease var(--dot-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,7 +75,9 @@ body {
     scroll-behavior: auto;
   }
 
-  .metric-bar {
+  .card-item,
+  .metric-bar,
+  .metric-dot {
     transition: none;
   }
 }

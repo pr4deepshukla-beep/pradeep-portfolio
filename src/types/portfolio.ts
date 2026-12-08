@@ -75,7 +75,6 @@ export interface ProjectItem {
   title: string;
   company: string;
   description: string;
-  highlights: string[];
   tags: string[];
   visualization: ProjectVisualization;
 }

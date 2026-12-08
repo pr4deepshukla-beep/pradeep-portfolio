@@ -11,10 +11,10 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
 
   return (
     <li className="mb-12 last:mb-0">
-      <div className="card-item group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4">
+      <div className="card-item group relative grid pb-1 transition-opacity duration-150 motion-reduce:transition-none sm:grid-cols-8 sm:gap-8 md:gap-4">
         <div
           aria-hidden="true"
-          className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg lg:group-focus-within:bg-slate-800/50 lg:group-focus-within:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-focus-within:drop-shadow-lg"
+          className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-150 motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg lg:group-focus-within:bg-slate-800/50 lg:group-focus-within:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-focus-within:drop-shadow-lg"
         />
 
         <header
@@ -32,7 +32,7 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={`${item.role} at ${item.company} (opens in a new tab)`}
-                className="group/link inline-flex items-baseline text-base font-medium leading-tight text-slate-200 transition-colors hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none"
+                className="group/link inline-flex items-baseline text-base font-medium leading-tight text-slate-200 transition-colors duration-150 hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none motion-reduce:transition-none"
               >
                 <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
                 <span>
@@ -40,7 +40,7 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
                   <span className="inline-block">
                     {item.company}
                     <ArrowUpRight
-                      className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none"
+                      className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform duration-150 group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none"
                       aria-hidden="true"
                     />
                   </span>
@@ -60,12 +60,12 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
           ) : null}
 
           {item.bullets && item.bullets.length > 0 ? (
-            <ul className="mt-2 space-y-1.5 text-sm leading-[21px] text-slate-400">
+            <ul className="mt-2 space-y-1 text-sm leading-[21px] text-slate-400">
               {item.bullets.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-500"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-600"
                   />
                   <span>{bullet}</span>
                 </li>
@@ -74,7 +74,7 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
           ) : null}
 
           <ul
-            className="mt-3 flex flex-wrap gap-1.5"
+            className="mt-3 flex flex-wrap gap-x-1.5 gap-y-2"
             aria-label={`Competencies used at ${item.company}`}
           >
             {item.tags.map((tag) => (

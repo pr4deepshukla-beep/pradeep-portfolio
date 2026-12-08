@@ -198,10 +198,6 @@ export const portfolioData: PortfolioData = {
       company: "Ola Electric",
       description:
         "Ramped up weld shop output from 30 to 42 jobs per hour (JPH), achieving a +40% throughput increase with no additional cost investment.",
-      highlights: [
-        "30 → 42 JPH (+40%)",
-        "No additional cost investment",
-      ],
       tags: ["EV Manufacturing", "Weld Shop", "Throughput", "JPH Ramp-Up"],
       visualization: {
         type: "before-after",
@@ -219,10 +215,6 @@ export const portfolioData: PortfolioData = {
       company: "Belrise Industries",
       description:
         "Increased robotic welding line productivity by +60% on the Pivot RR Body line and +80% on the Pillion LH/RH lines through cycle-time balancing and operational improvements. Values in the chart represent a normalized productivity index (Baseline = 100), not raw production counts.",
-      highlights: [
-        "Pivot RR Body: +60% (Index 100 → 160)",
-        "Pillion LH/RH: +80% (Index 100 → 180)",
-      ],
       tags: ["Robotic Welding", "OEE", "Cycle Time", "Sub-Assemblies"],
       visualization: {
         type: "indexed-bars",
@@ -238,11 +230,7 @@ export const portfolioData: PortfolioData = {
       title: "Manpower and Line Balancing",
       company: "Ola Electric & Belrise Industries",
       description:
-        "Conducted station-level line and job balancing across two organizations to reduce operator fatigue and redistribute workloads evenly across production cells.",
-      highlights: [
-        "Ola Electric: Optimized deployment by 147 positions",
-        "Belrise Industries: Rebalanced line from 148 to 128 workers",
-      ],
+        "Optimized manpower deployment at Ola Electric by 147 positions through line and job balancing, and balanced Belrise Industries frame and sub-assembly lines from 148 to 128 workers to distribute operations evenly and reduce operator fatigue.",
       tags: ["Line Balancing", "Manpower Planning", "Ergonomics", "Lean"],
       visualization: {
         type: "manpower-split",
@@ -268,10 +256,6 @@ export const portfolioData: PortfolioData = {
       company: "Volkswagen AG India",
       description:
         "Increased passenger vehicle engine hood Body Shop output from 24 to 31 units per hour (~29.2% gain), alongside completing 12 error-proofing projects, one-touch motion and ergonomic upgrades.",
-      highlights: [
-        "24 → 31 units/hr (~+29.2%)",
-        "12 error-proofing projects completed",
-      ],
       tags: ["BIW", "Body Shop", "Error Proofing", "Ergonomics"],
       visualization: {
         type: "hood-optimization",
@@ -288,10 +272,6 @@ export const portfolioData: PortfolioData = {
       company: "Tata Motors",
       description:
         "Lifted SFC cab truck Body Shop production from 25 to 35 units per shift (+40%), replacing selected MIG welding steps with spot welding and automating the front wall bulge fixture.",
-      highlights: [
-        "25 → 35 units/shift (+40%)",
-        "Spot welding & fixture automation",
-      ],
       tags: ["HCV Manufacturing", "Spot Welding", "Fixture Automation"],
       visualization: {
         type: "before-after",
@@ -309,10 +289,6 @@ export const portfolioData: PortfolioData = {
       company: "Ola Electric",
       description:
         "Executed new weld line setup and production launch activities on a greenfield EV manufacturing project for the Gen 3.0 S1 X, S1 Pro and Roadster models, plus Roadster EV motorcycle planning and development.",
-      highlights: [
-        "Gen 3.0 S1 X, S1 Pro & Roadster line setup",
-        "Greenfield NPD planning & launch support",
-      ],
       tags: ["Greenfield Projects", "NPD", "Gen 3.0", "EV Motorcycles"],
       visualization: {
         type: "greenfield-flow",
@@ -358,8 +334,6 @@ export const portfolioData: PortfolioData = {
         "Safety Management",
         "5S",
         "QMS",
-        "APQP",
-        "PPAP",
       ],
     },
     {

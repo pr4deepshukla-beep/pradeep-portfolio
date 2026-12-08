@@ -25,10 +25,10 @@ export function RecognitionSection({
       <ol className="card-list group/list space-y-10">
         {awards.map((award) => (
           <li key={award.id}>
-            <div className="card-item group relative flex items-start gap-4 pb-1 transition-all sm:grid sm:grid-cols-8 sm:items-center sm:gap-8 md:gap-4">
+            <div className="card-item group relative flex items-start gap-4 pb-1 transition-opacity duration-150 motion-reduce:transition-none sm:grid sm:grid-cols-8 sm:items-center sm:gap-8 md:gap-4">
               <div
                 aria-hidden="true"
-                className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"
+                className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition duration-150 motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"
               />
 
               <div className="z-10 shrink-0 sm:col-span-2 flex items-center">
@@ -39,7 +39,7 @@ export function RecognitionSection({
                 <p className="-mt-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500 tabular-nums">
                   {award.year}
                 </p>
-                <h3 className="mt-1 text-base font-medium leading-snug text-slate-200 transition-colors lg:group-hover:text-teal-300">
+                <h3 className="mt-1 text-base font-medium leading-snug text-slate-200 transition-colors duration-150 motion-reduce:transition-none lg:group-hover:text-teal-300">
                   {award.title}
                 </h3>
                 <p className="mt-1 text-sm text-slate-400">{award.detail}</p>
@@ -54,7 +54,9 @@ export function RecognitionSection({
           <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-200">
             Education
           </h3>
-          <p className="mt-2 text-sm text-slate-300">{education}</p>
+          <p className="mt-2 text-sm text-slate-400">
+            <strong className="font-medium text-slate-200">{education}</strong>
+          </p>
         </div>
 
         <div>
@@ -64,7 +66,9 @@ export function RecognitionSection({
           <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-slate-400">
             {languages.map((lang) => (
               <li key={lang.name}>
-                <span className="font-medium text-slate-200">{lang.name}</span>{" "}
+                <strong className="font-medium text-slate-200">
+                  {lang.name}
+                </strong>{" "}
                 — {lang.proficiency}
               </li>
             ))}
@@ -76,11 +80,12 @@ export function RecognitionSection({
             Training Attended
           </h3>
           <p className="mt-1 text-xs text-slate-500">
-            Workshops and awareness programs attended as listed in CV (not
-            presented as formal certifications).
+            Workshops and awareness programs attended as listed in the CV
+            (distinct from practiced core competencies and not formal
+            certifications).
           </p>
           <ul
-            className="mt-3 flex flex-wrap gap-1.5"
+            className="mt-3 flex flex-wrap gap-x-1.5 gap-y-2"
             aria-label="Training programs attended"
           >
             {trainingAttended.map((training) => (
@@ -101,7 +106,7 @@ function AwardMonochromeIcon({ kind }: { kind: "gold" | "kaizen" }) {
   return (
     <div
       aria-hidden="true"
-      className="flex h-12 w-[72px] items-center justify-center rounded border-2 border-slate-200/10 bg-[#0b1222] text-slate-300 transition-colors group-hover:border-slate-200/30 group-hover:text-teal-300"
+      className="flex h-12 w-[76px] items-center justify-center rounded border-2 border-slate-200/10 bg-[#0b1222] text-slate-300 transition-colors duration-150 motion-reduce:transition-none lg:group-hover:border-slate-200/30 lg:group-hover:text-teal-300 sm:h-16 sm:w-full sm:max-w-[116px]"
     >
       {kind === "gold" ? (
         <svg

@@ -15,14 +15,14 @@ export function ExpertiseSection({ categories }: ExpertiseSectionProps) {
     >
       <SectionHeading title="Expertise" />
 
-      <div className="space-y-8">
+      <div className="space-y-7">
         {categories.map((group) => (
           <div key={group.id}>
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-200">
               {group.category}
             </h3>
             <ul
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-x-1.5 gap-y-2"
               aria-label={group.category}
             >
               {group.items.map((skill) => (
