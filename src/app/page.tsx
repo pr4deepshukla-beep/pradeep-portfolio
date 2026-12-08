@@ -1,69 +1,181 @@
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { ContactSection } from "@/components/contact-section";
+import { ExperienceCard } from "@/components/experience-card";
+import { ExpertiseSection } from "@/components/expertise-section";
+import { Footer } from "@/components/footer";
+import { ProjectCard } from "@/components/project-card";
+import { RecognitionSection } from "@/components/recognition-section";
+import { SectionHeading } from "@/components/section-heading";
+import { Sidebar } from "@/components/sidebar";
+import { Spotlight } from "@/components/spotlight";
+import { portfolioData } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site";
 
 export default function Home() {
+  const siteUrl = getSiteUrl();
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: portfolioData.profile.name,
+    jobTitle: "Manager – Weld Operations",
+    description: portfolioData.seo.description,
+    ...(siteUrl ? { url: siteUrl } : {}),
+    sameAs: [portfolioData.profile.linkedinUrl],
+    worksFor: {
+      "@type": "Organization",
+      name: "Ola Electric Technologies Ltd.",
+    },
+    ...(portfolioData.profile.location
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Pune",
+            addressCountry: "IN",
+          },
+        }
+      : {}),
+    knowsAbout: [
+      "Body-in-White (BIW)",
+      "Weld Shop Operations",
+      "EV Manufacturing",
+      "Robotic Welding",
+      "Greenfield Manufacturing",
+      "Line Balancing",
+      "Kaizen",
+      "OEE",
+    ],
+    knowsLanguage: portfolioData.languages.map((lang) => lang.name),
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative">
+      <a
+        href="#content"
+        className="fixed left-4 top-4 z-50 -translate-y-24 rounded bg-teal-300 px-4 py-3 text-xs font-bold uppercase tracking-widest text-slate-900 shadow-lg transition-transform focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-200 motion-reduce:transition-none"
+      >
+        Skip to Content
+      </a>
+
+      <Spotlight />
+
+      <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-16 lg:px-24 lg:py-0">
+        <div className="lg:flex lg:justify-between lg:gap-4">
+          <Sidebar
+            profile={portfolioData.profile}
+            navigation={portfolioData.navigation}
+          />
+
+          <main
+            id="content"
+            className="pt-20 lg:w-[52%] lg:py-20 xl:py-24"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            {/* About Section */}
+            <section
+              id="about"
+              aria-label="About"
+              className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+            >
+              <SectionHeading title="About" />
+
+              <div className="space-y-4 text-base leading-[26px] text-slate-400">
+                {portfolioData.about.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph.map((segment, segIdx) =>
+                      segment.highlight ? (
+                        <strong
+                          key={segIdx}
+                          className="font-medium text-slate-200"
+                        >
+                          {segment.text}
+                        </strong>
+                      ) : (
+                        <span key={segIdx}>{segment.text}</span>
+                      )
+                    )}
+                  </p>
+                ))}
+              </div>
+            </section>
+
+            {/* Experience Section */}
+            <section
+              id="experience"
+              aria-label="Work experience"
+              className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+            >
+              <SectionHeading title="Experience" />
+
+              <ol className="card-list group/list">
+                {portfolioData.experience.map((item) => (
+                  <ExperienceCard key={item.id} item={item} />
+                ))}
+              </ol>
+
+              {portfolioData.profile.resumeUrl ? (
+                <div className="mt-12">
+                  <a
+                    className="group/link inline-flex items-baseline text-base font-semibold leading-tight text-slate-200 transition-colors hover:text-teal-300 focus-visible:text-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 rounded-sm"
+                    href={portfolioData.profile.resumeUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label="View Full Résumé (opens in a new tab)"
+                  >
+                    <span>
+                      View Full{" "}
+                      <span className="inline-block">
+                        Résumé
+                        <ArrowUpRight
+                          className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              ) : null}
+            </section>
+
+            {/* Key Manufacturing Projects Section */}
+            <section
+              id="projects"
+              aria-label="Key manufacturing projects"
+              className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+            >
+              <SectionHeading title="Key Projects" />
+
+              <ol className="card-list group/list">
+                {portfolioData.projects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </ol>
+            </section>
+
+            <ExpertiseSection categories={portfolioData.expertise} />
+
+            <RecognitionSection
+              awards={portfolioData.awards}
+              education={portfolioData.education}
+              languages={portfolioData.languages}
+              trainingAttended={portfolioData.trainingAttended}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <ContactSection
+              contact={portfolioData.contact}
+              profile={portfolioData.profile}
+            />
+
+            <Footer footer={portfolioData.footer} />
+          </main>
         </div>
-      </main>
+      </div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
     </div>
   );
 }

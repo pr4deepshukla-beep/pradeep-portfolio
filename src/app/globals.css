@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-navy: #0f172a;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-teal: #5eead4;
+  --accent-teal-alt: #2dd4bf;
+  --hover-bg: rgba(30, 41, 59, 0.5);
+  --badge-bg: rgba(45, 212, 191, 0.1);
+  --badge-text: #5eead4;
+  --border-subtle: rgba(148, 163, 184, 0.1);
+  --spotlight-glow: rgba(29, 78, 216, 0.15);
+  --selection-bg: #5eead4;
+  --selection-fg: #134e4a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-navy);
+  color-scheme: dark;
+  font-feature-settings: "ss03", "cv02", "cv11";
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-navy);
+  color: var(--text-secondary);
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+/* Dim sibling cards only on desktop devices with a precise hover pointer. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .card-list:hover .card-item {
+    opacity: 0.55;
+  }
+
+  .card-list .card-item:hover {
+    opacity: 1;
+  }
+}
+
+/* Smooth bar reveal animation for project metric visualizations */
+.metric-bar {
+  transform-origin: left center;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .metric-bar {
+    transition: none;
+  }
 }
